@@ -1,0 +1,141 @@
+{
+  "id": "ymiras_rescue",
+  "name": "La Délivrance d'Ymira",
+  "description": "Les héros doivent infiltrer la forteresse ennemie, localiser Ymira emprisonnée et l'escorter jusqu'à la sortie avant que les gardes les capturent.",
+  "difficulty": "easy",
+  "flavor": "\"Ne me laisse pas ici, Conan !\" — Ymira, captive dans les geôles du Commandant",
+  "tile_theme": "dungeon",
+
+  "board": {
+    "cols": 16,
+    "rows": 14,
+    "grid": [
+      "WWWWWWWWWWWWWWWW",
+      "WFFFFFFFFFFFWWWW",
+      "WFFFFFFFFFFFWWWW",
+      "WFFWWWFFWWWFWWWW",
+      "WFFWFFFFFWWFWWWW",
+      "WFFWFFFFFWWFWWWW",
+      "WFFDFFFFFDDFWWWW",
+      "WFFFFFFFFFFFWWWW",
+      "WFFFWWWFFFFFWWWW",
+      "WFFFWFFRFFFFWWWW",
+      "WFFFDFFFWWWFWWWW",
+      "WFFFFFFFFFWFWWWW",
+      "WFFFFFFFFFFFWWWW",
+      "WWWWWWWWWWWWWWWW"
+    ],
+    "walls": [
+      {"col": 3, "row": 3, "dir": "south"},
+      {"col": 3, "row": 5, "dir": "north"},
+      {"col": 9, "row": 3, "dir": "south"},
+      {"col": 9, "row": 5, "dir": "north"},
+      {"col": 3, "row": 8, "dir": "south"},
+      {"col": 3, "row": 10, "dir": "north"},
+      {"col": 7, "row": 8, "dir": "east"}
+    ],
+    "doors": [
+      {"col": 3, "row": 6, "dir": "east", "open": false},
+      {"col": 9, "row": 6, "dir": "east", "open": false},
+      {"col": 4, "row": 10, "dir": "north", "open": false}
+    ]
+  },
+
+  "heroes": ["conan", "shevatas"],
+
+  "hero_start": {
+    "conan":    [1, 12],
+    "shevatas": [2, 12],
+    "hadrathus":[1, 11],
+    "ymira":    null
+  },
+
+  "objectives": [
+    {
+      "id": "find_ymira",
+      "type": "reach_cell",
+      "description": "Atteindre la cellule d'Ymira",
+      "target_pos": [8, 9],
+      "required": true
+    },
+    {
+      "id": "rescue_ymira",
+      "type": "escort",
+      "description": "Escorter Ymira jusqu'à la sortie",
+      "escort_id": "ymira",
+      "exit_pos": [1, 12],
+      "required": true
+    },
+    {
+      "id": "optional_treasure",
+      "type": "collect_object",
+      "description": "(Optionnel) Récupérer les trésors de la forteresse",
+      "object_id": "treasure_chest",
+      "required": false
+    }
+  ],
+
+  "win_condition":  "all_required_objectives",
+  "lose_condition": "all_heroes_dead",
+  "turn_limit": 20,
+
+  "overlord": {
+    "river_size": 10,
+    "overlord_gems_per_turn": 5,
+    "enemy_reserves": {
+      "guard":   4,
+      "archer":  2,
+      "soldier": 1
+    }
+  },
+
+  "enemy_spawns": [
+    {
+      "type": "GUARD",
+      "pos": [5, 2],
+      "patrol": [[5,2],[7,2],[7,4],[5,4]]
+    },
+    {
+      "type": "GUARD",
+      "pos": [10, 2],
+      "patrol": [[10,2],[12,2],[12,4],[10,4]]
+    },
+    {
+      "type": "ARCHER",
+      "pos": [8, 1]
+    },
+    {
+      "type": "SOLDIER",
+      "pos": [5, 7]
+    },
+    {
+      "type": "GUARD",
+      "pos": [10, 8],
+      "patrol": [[10,8],[11,8],[11,11],[10,11]]
+    },
+    {
+      "type": "GUARD",
+      "pos": [2, 8]
+    }
+  ],
+
+  "objects": [
+    {"id": "treasure_chest", "pos": [8, 9]},
+    {"id": "healing_potion", "pos": [4, 4]},
+    {"id": "healing_potion", "pos": [11, 4]}
+  ],
+
+  "npc_placements": [
+    {
+      "id": "ymira",
+      "type": "ally_npc",
+      "pos": [8, 9],
+      "description": "Ymira est emprisonnée ici. Les héros doivent l'escorter."
+    }
+  ],
+
+  "tile_assets": {
+    "theme_url": "https://the-overlord.com/index.php?/files/category/4-ressources/",
+    "note": "Tuiles communautaires fan-made — téléchargement et extraction via tools/pdf_extractor.py"
+  }
+}
