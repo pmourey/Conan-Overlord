@@ -1,0 +1,13 @@
+{
+  "id": "zone_duel",
+  "name": "Duel de demonstration",
+  "map_id": "Pict_Village",
+  "description": "Scenario de demonstration fictif, sans correspondance avec un scenario officiel.",
+  "actions_per_turn": 3,
+  "zones": ["1", "5", "7", "9", "13", "19"],
+  "routes": [["1", "5"], ["5", "7"], ["7", "9"], ["9", "13"], ["9", "19"]],
+  "actors": [
+    {"id": "conan", "name": "Conan", "team": "heroes", "zone": "1", "hp": 3},
+    {"id": "guard", "name": "Garde", "team": "overlord", "zone": "9", "hp": 3}
+  ]
+}

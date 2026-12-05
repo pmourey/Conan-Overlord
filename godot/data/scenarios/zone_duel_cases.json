@@ -1,0 +1,42 @@
+[
+  {
+    "name": "actions invalides et alternance",
+    "commands": [
+      {"type": "attack", "actor": "conan", "target": "guard"},
+      {"type": "move", "actor": "guard", "zone": "7"},
+      {"type": "move", "actor": "conan", "zone": "9"},
+      {"type": "move", "actor": "conan", "zone": "5"},
+      {"type": "move", "actor": "conan", "zone": "7"},
+      {"type": "move", "actor": "conan", "zone": "9"},
+      {"type": "attack", "actor": "conan", "target": "guard"},
+      {"type": "end_turn"},
+      {"type": "attack", "actor": "guard", "target": "conan"},
+      {"type": "end_turn"},
+      {"type": "attack", "actor": "conan", "target": "guard"},
+      {"type": "attack", "actor": "conan", "target": "guard"},
+      {"type": "attack", "actor": "conan", "target": "guard"},
+      {"type": "end_turn"}
+    ],
+    "results": ["invalid_target", "invalid_actor", "invalid_move", "ok", "ok", "ok", "no_actions", "ok", "ok", "ok", "ok", "ok", "ok", "game_over"],
+    "final": {"phase": "heroes", "turn": 2, "actions": 0, "winner": "heroes", "actors": {"conan": {"zone": "9", "hp": 2}, "guard": {"zone": "9", "hp": 0}}}
+  },
+  {
+    "name": "victoire overlord et commandes inconnues",
+    "commands": [
+      {"type": "rest"},
+      {"type": "end_turn"},
+      {"type": "move", "actor": "guard", "zone": "7"},
+      {"type": "move", "actor": "guard", "zone": "5"},
+      {"type": "move", "actor": "guard", "zone": "1"},
+      {"type": "end_turn"},
+      {"type": "end_turn"},
+      {"type": "attack", "actor": "guard", "target": "guard"},
+      {"type": "attack", "actor": "guard", "target": "conan"},
+      {"type": "attack", "actor": "guard", "target": "conan"},
+      {"type": "attack", "actor": "guard", "target": "conan"},
+      {"type": "move", "actor": "guard", "zone": "5"}
+    ],
+    "results": ["unknown_action", "ok", "ok", "ok", "ok", "ok", "ok", "invalid_target", "ok", "ok", "ok", "game_over"],
+    "final": {"phase": "overlord", "turn": 2, "actions": 0, "winner": "overlord", "actors": {"conan": {"zone": "1", "hp": 0}, "guard": {"zone": "1", "hp": 3}}}
+  }
+]

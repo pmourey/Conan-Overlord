@@ -1,0 +1,381 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/board_overlay.gd" id="2"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AppTitle" type="Label" parent="Root/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Conan Companion Data Viewer (Godot)"
+
+[node name="LosToggle" type="CheckButton" parent="Root/TopBar"]
+layout_mode = 2
+button_pressed = true
+text = "Afficher lignes de vue"
+
+[node name="StatusLabel" type="Label" parent="Root/TopBar"]
+layout_mode = 2
+text = "..."
+
+[node name="Tabs" type="TabContainer" parent="Root"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Boards" type="HSplitContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="MapList" type="ItemList" parent="Root/Tabs/Boards"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BoardPanel" type="VBoxContainer" parent="Root/Tabs/Boards"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BoardCanvas" type="Control" parent="Root/Tabs/Boards/BoardPanel"]
+custom_minimum_size = Vector2(0, 540)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackdropTexture" type="TextureRect" parent="Root/Tabs/Boards/BoardPanel/BoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoardTexture" type="TextureRect" parent="Root/Tabs/Boards/BoardPanel/BoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LosTexture" type="TextureRect" parent="Root/Tabs/Boards/BoardPanel/BoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(1, 1, 1, 0.25)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MapInfo" type="RichTextLabel" parent="Root/Tabs/Boards/BoardPanel"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = true
+
+[node name="Heroes" type="HSplitContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="HeroList" type="ItemList" parent="Root/Tabs/Heroes"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeroPanel" type="VBoxContainer" parent="Root/Tabs/Heroes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HeroImage" type="TextureRect" parent="Root/Tabs/Heroes/HeroPanel"]
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeroInfo" type="RichTextLabel" parent="Root/Tabs/Heroes/HeroPanel"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+
+[node name="Tiles" type="HSplitContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="TileList" type="ItemList" parent="Root/Tabs/Tiles"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TilePanel" type="VBoxContainer" parent="Root/Tabs/Tiles"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TileImage" type="TextureRect" parent="Root/Tabs/Tiles/TilePanel"]
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TileInfo" type="RichTextLabel" parent="Root/Tabs/Tiles/TilePanel"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+
+[node name="Equipments" type="HSplitContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="EquipmentList" type="ItemList" parent="Root/Tabs/Equipments"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EquipmentPanel" type="VBoxContainer" parent="Root/Tabs/Equipments"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EquipmentImage" type="TextureRect" parent="Root/Tabs/Equipments/EquipmentPanel"]
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipmentInfo" type="RichTextLabel" parent="Root/Tabs/Equipments/EquipmentPanel"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+
+[node name="Spells" type="HSplitContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="SpellList" type="ItemList" parent="Root/Tabs/Spells"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpellPanel" type="VBoxContainer" parent="Root/Tabs/Spells"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SpellImage" type="TextureRect" parent="Root/Tabs/Spells/SpellPanel"]
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpellInfo" type="RichTextLabel" parent="Root/Tabs/Spells/SpellPanel"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+
+[node name="Partie" type="HSplitContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="MatchLeft" type="VBoxContainer" parent="Root/Tabs/Partie"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MatchToolbar" type="HBoxContainer" parent="Root/Tabs/Partie/MatchLeft"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MatchMapLabel" type="Label" parent="Root/Tabs/Partie/MatchLeft/MatchToolbar"]
+layout_mode = 2
+text = "Plateau"
+
+[node name="MatchMapSelect" type="OptionButton" parent="Root/Tabs/Partie/MatchLeft/MatchToolbar"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+
+[node name="MatchLinksToggle" type="CheckButton" parent="Root/Tabs/Partie/MatchLeft/MatchToolbar"]
+layout_mode = 2
+button_pressed = true
+text = "Liens zone"
+
+[node name="MatchBoardCanvas" type="Control" parent="Root/Tabs/Partie/MatchLeft"]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MatchBackdropTexture" type="TextureRect" parent="Root/Tabs/Partie/MatchLeft/MatchBoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MatchBoardTexture" type="TextureRect" parent="Root/Tabs/Partie/MatchLeft/MatchBoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MatchLosTexture" type="TextureRect" parent="Root/Tabs/Partie/MatchLeft/MatchBoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(1, 1, 1, 0.25)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MatchBoardOverlay" type="Control" parent="Root/Tabs/Partie/MatchLeft/MatchBoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2")
+
+[node name="MatchTokenLayer" type="Control" parent="Root/Tabs/Partie/MatchLeft/MatchBoardCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MatchZoneInfo" type="RichTextLabel" parent="Root/Tabs/Partie/MatchLeft"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+
+[node name="MatchRight" type="VBoxContainer" parent="Root/Tabs/Partie"]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HeroPanelTitle" type="Label" parent="Root/Tabs/Partie/MatchRight"]
+layout_mode = 2
+text = "Camp Héros"
+
+[node name="HeroCardsScroll" type="ScrollContainer" parent="Root/Tabs/Partie/MatchRight"]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HeroCardsBox" type="VBoxContainer" parent="Root/Tabs/Partie/MatchRight/HeroCardsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="OverlordPanelTitle" type="Label" parent="Root/Tabs/Partie/MatchRight"]
+layout_mode = 2
+text = "Camp Overlord"
+
+[node name="OverlordCardsScroll" type="ScrollContainer" parent="Root/Tabs/Partie/MatchRight"]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OverlordCardsBox" type="VBoxContainer" parent="Root/Tabs/Partie/MatchRight/OverlordCardsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MatchHudTitle" type="Label" parent="Root/Tabs/Partie/MatchRight"]
+layout_mode = 2
+text = "HUD Partie"
+
+[node name="MatchHud" type="RichTextLabel" parent="Root/Tabs/Partie/MatchRight"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+
+[node name="MatchControls" type="HBoxContainer" parent="Root/Tabs/Partie/MatchRight"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnMove" type="Button" parent="Root/Tabs/Partie/MatchRight/MatchControls"]
+layout_mode = 2
+text = "Move"
+
+[node name="BtnMelee" type="Button" parent="Root/Tabs/Partie/MatchRight/MatchControls"]
+layout_mode = 2
+text = "Melee"
+
+[node name="BtnRanged" type="Button" parent="Root/Tabs/Partie/MatchRight/MatchControls"]
+layout_mode = 2
+text = "Ranged"
+
+[node name="BtnRest" type="Button" parent="Root/Tabs/Partie/MatchRight/MatchControls"]
+layout_mode = 2
+text = "Rest"
+
+[node name="BtnPickup" type="Button" parent="Root/Tabs/Partie/MatchRight/MatchControls"]
+layout_mode = 2
+text = "Pickup"
+
+[node name="BtnHeroTurn" type="Button" parent="Root/Tabs/Partie/MatchRight/MatchControls"]
+layout_mode = 2
+text = "Fin Héros"
+
+[node name="BtnOverlordTurn" type="Button" parent="Root/Tabs/Partie/MatchRight/MatchControls"]
+layout_mode = 2
+text = "Fin Overlord"
+
+[node name="MatchJournalTitle" type="Label" parent="Root/Tabs/Partie/MatchRight"]
+layout_mode = 2
+text = "Journal"
+
+[node name="MatchNotes" type="RichTextLabel" parent="Root/Tabs/Partie/MatchRight"]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+bbcode_enabled = true
+text = "Chargement du scenario local en cours..."
+scroll_active = true
