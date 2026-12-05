@@ -38,5 +38,51 @@
     ],
     "results": ["unknown_action", "ok", "ok", "ok", "ok", "ok", "ok", "invalid_target", "ok", "ok", "ok", "game_over"],
     "final": {"phase": "overlord", "turn": 2, "actions": 0, "winner": "overlord", "actors": {"conan": {"zone": "1", "hp": 0}, "guard": {"zone": "1", "hp": 3}}}
+  },
+  {
+    "name": "recuperation et sortie de l'objet",
+    "commands": [
+      {"type": "pickup", "actor": "conan"},
+      {"type": "move", "actor": "conan", "zone": "5"},
+      {"type": "move", "actor": "conan", "zone": "7"},
+      {"type": "move", "actor": "conan", "zone": "9"},
+      {"type": "pickup", "actor": "conan"},
+      {"type": "end_turn"},
+      {"type": "pickup", "actor": "guard"},
+      {"type": "end_turn"},
+      {"type": "move", "actor": "conan", "zone": "13"},
+      {"type": "pickup", "actor": "conan"},
+      {"type": "pickup", "actor": "conan"},
+      {"type": "move", "actor": "conan", "zone": "9"},
+      {"type": "end_turn"},
+      {"type": "end_turn"},
+      {"type": "move", "actor": "conan", "zone": "7"},
+      {"type": "move", "actor": "conan", "zone": "5"},
+      {"type": "move", "actor": "conan", "zone": "1"},
+      {"type": "end_turn"}
+    ],
+    "results": ["no_object", "ok", "ok", "ok", "no_actions", "ok", "no_object", "ok", "ok", "ok", "no_object", "ok", "ok", "ok", "ok", "ok", "ok", "game_over"],
+    "final": {"phase": "heroes", "turn": 3, "actions": 0, "winner": "heroes", "objective": {"id": "tresor", "zone": "13", "exit_zone": "1", "carrier": "conan"}, "actors": {"conan": {"zone": "1", "hp": 3}, "guard": {"zone": "9", "hp": 3}}}
+  },
+  {
+    "name": "sortie et objet dans la meme zone",
+    "scenario_override": {"objective": {"id": "objet", "zone": "1", "exit_zone": "1"}},
+    "commands": [{"type": "pickup", "actor": "conan"}, {"type": "pickup", "actor": "conan"}],
+    "results": ["ok", "game_over"],
+    "final": {"winner": "heroes", "actions": 2, "objective": {"carrier": "conan"}}
+  },
+  {
+    "name": "scenario sans objet",
+    "scenario_override": {"objective": null},
+    "commands": [{"type": "pickup", "actor": "conan"}, {"type": "end_turn"}],
+    "results": ["no_object", "ok"],
+    "final": {"winner": "", "phase": "overlord", "actions": 3, "objective": {}}
+  },
+  {
+    "name": "overlord ne peut pas ramasser",
+    "scenario_override": {"objective": {"id": "objet", "zone": "9", "exit_zone": "1"}},
+    "commands": [{"type": "end_turn"}, {"type": "pickup", "actor": "guard"}],
+    "results": ["ok", "no_object"],
+    "final": {"winner": "", "phase": "overlord", "actions": 3, "objective": {"carrier": ""}}
   }
 ]

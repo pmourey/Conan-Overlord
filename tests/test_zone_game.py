@@ -24,7 +24,7 @@ def assert_subset(test, expected, actual):
 def run_cases():
     output = []
     for case in CASES:
-        game = ZoneGame(SCENARIO)
+        game = ZoneGame(dict(SCENARIO, **case.get("scenario_override", {})))
         steps = []
         for command in case["commands"]:
             result = game.apply(command)
@@ -44,10 +44,23 @@ class TestZoneGame(unittest.TestCase):
         scenario = dict(SCENARIO, routes=[["1", "missing"]])
         with self.assertRaises(ValueError):
             ZoneGame(scenario)
+        for objective in ({"id": "", "zone": "13", "exit_zone": "1"},
+                          {"id": "obj", "zone": "missing", "exit_zone": "1"},
+                          {"id": "obj", "zone": "13", "exit_zone": "missing"}):
+            with self.subTest(objective=objective), self.assertRaises(ValueError):
+                ZoneGame(dict(SCENARIO, objective=objective))
+
+    def test_optional_objective_and_pickup_at_exit(self):
+        game = ZoneGame({key: value for key, value in SCENARIO.items() if key != "objective"})
+        self.assertEqual(game.apply({"type": "pickup", "actor": "conan"}), "no_object")
+        same_zone = dict(SCENARIO, objective={"id": "item", "zone": "1", "exit_zone": "1"})
+        game = ZoneGame(same_zone)
+        self.assertEqual(game.apply({"type": "pickup", "actor": "conan"}), "ok")
+        self.assertEqual(game.winner, "heroes")
 
     def test_rejected_commands_do_not_change_state(self):
         for case in CASES:
-            game = ZoneGame(SCENARIO)
+            game = ZoneGame(dict(SCENARIO, **case.get("scenario_override", {})))
             for command in case["commands"]:
                 before = game.snapshot()
                 result = game.apply(command)

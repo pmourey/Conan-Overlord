@@ -12,7 +12,9 @@ func _initialize() -> void:
 	var output := []
 	for test in cases:
 		var game = ZoneGame.new()
-		if not game.setup(scenario):
+		var test_scenario: Dictionary = scenario.duplicate(true)
+		test_scenario.merge(test.get("scenario_override", {}), true)
+		if not game.setup(test_scenario):
 			push_error(game.error)
 			quit(1)
 			return

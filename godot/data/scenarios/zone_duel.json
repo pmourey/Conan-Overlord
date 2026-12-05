@@ -6,6 +6,7 @@
   "actions_per_turn": 3,
   "zones": ["1", "5", "7", "9", "13", "19"],
   "routes": [["1", "5"], ["5", "7"], ["7", "9"], ["9", "13"], ["9", "19"]],
+  "objective": {"id": "tresor", "zone": "13", "exit_zone": "1"},
   "actors": [
     {"id": "conan", "name": "Conan", "team": "heroes", "zone": "1", "hp": 3},
     {"id": "guard", "name": "Garde", "team": "overlord", "zone": "9", "hp": 3}

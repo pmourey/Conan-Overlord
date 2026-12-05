@@ -2,6 +2,7 @@ extends RefCounted
 
 var scenario: Dictionary
 var actors: Dictionary = {}
+var objective: Dictionary = {}
 var phase: String = "heroes"
 var turn: int = 1
 var actions: int = 0
@@ -43,8 +44,20 @@ func setup(data: Dictionary) -> bool:
 	if units.size() != 2 or not teams.has("heroes") or not teams.has("overlord"):
 		error = "Expected one actor per team"
 		return false
+	var objective_data = data.get("objective")
+	if objective_data != null:
+		if typeof(objective_data) != TYPE_DICTIONARY:
+			error = "Invalid objective"
+			return false
+		var objective_id = objective_data.get("id")
+		if typeof(objective_id) != TYPE_STRING or objective_id.is_empty() or not seen.has(objective_data.get("zone")) or not seen.has(objective_data.get("exit_zone")):
+			error = "Invalid objective"
+			return false
 	scenario = data.duplicate(true)
 	actors = new_actors
+	objective = objective_data.duplicate(true) if objective_data != null else {}
+	if not objective.is_empty():
+		objective["carrier"] = ""
 	phase = "heroes"
 	turn = 1
 	actions = int(budget)
@@ -53,7 +66,7 @@ func setup(data: Dictionary) -> bool:
 	return true
 
 func snapshot() -> Dictionary:
-	return {"phase": phase, "turn": turn, "actions": actions, "winner": winner, "actors": actors.duplicate(true)}
+	return {"phase": phase, "turn": turn, "actions": actions, "winner": winner, "actors": actors.duplicate(true), "objective": objective.duplicate(true)}
 
 func apply(command: Dictionary) -> String:
 	if not winner.is_empty():
@@ -67,7 +80,7 @@ func apply(command: Dictionary) -> String:
 			turn += 1
 		actions = int(scenario["actions_per_turn"])
 		return "ok"
-	if kind != "move" and kind != "attack":
+	if kind != "move" and kind != "attack" and kind != "pickup":
 		return "unknown_action"
 	var actor: Dictionary = actors.get(command.get("actor"), {})
 	if actor.is_empty() or actor["team"] != phase or actor["hp"] <= 0:
@@ -84,12 +97,20 @@ func apply(command: Dictionary) -> String:
 		if not valid:
 			return "invalid_move"
 		actor["zone"] = destination
-	else:
+		if not objective.is_empty() and objective["carrier"] == actor["id"] and destination == objective["exit_zone"]:
+			winner = actor["team"]
+	elif kind == "attack":
 		var target: Dictionary = actors.get(command.get("target"), {})
 		if target.is_empty() or target["team"] == actor["team"] or target["hp"] <= 0 or target["zone"] != actor["zone"]:
 			return "invalid_target"
 		target["hp"] -= 1
 		if target["hp"] == 0:
+			winner = actor["team"]
+	else:
+		if objective.is_empty() or actor["team"] != "heroes" or not objective["carrier"].is_empty() or actor["zone"] != objective["zone"]:
+			return "no_object"
+		objective["carrier"] = actor["id"]
+		if actor["zone"] == objective["exit_zone"]:
 			winner = actor["team"]
 	actions -= 1
 	return "ok"

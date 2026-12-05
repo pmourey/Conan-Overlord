@@ -26,8 +26,18 @@ class ZoneGame:
                     or actor["zone"] not in zones or not isinstance(actor["hp"], int)
                     or isinstance(actor["hp"], bool) or actor["hp"] < 1):
                 raise ValueError("Invalid actor")
+        objective = scenario.get("objective")
+        if objective is not None and (
+            not isinstance(objective, dict)
+            or not isinstance(objective.get("id"), str) or not objective["id"]
+            or objective.get("zone") not in zones or objective.get("exit_zone") not in zones
+        ):
+            raise ValueError("Invalid objective")
         self.scenario = deepcopy(scenario)
         self.actors = {actor["id"]: deepcopy(actor) for actor in actors}
+        self.objective = deepcopy(objective) if objective is not None else {}
+        if self.objective:
+            self.objective["carrier"] = ""
         self.phase = "heroes"
         self.turn = 1
         self.actions = budget
@@ -37,6 +47,7 @@ class ZoneGame:
         return {
             "phase": self.phase, "turn": self.turn, "actions": self.actions,
             "winner": self.winner, "actors": deepcopy(self.actors),
+            "objective": deepcopy(self.objective),
         }
 
     def apply(self, command: dict[str, Any]) -> str:
@@ -51,7 +62,7 @@ class ZoneGame:
                 self.turn += 1
             self.actions = self.scenario["actions_per_turn"]
             return "ok"
-        if kind not in ("move", "attack"):
+        if kind not in ("move", "attack", "pickup"):
             return "unknown_action"
         actor = self.actors.get(command.get("actor"))
         if not actor or actor["team"] != self.phase or actor["hp"] <= 0:
@@ -67,13 +78,24 @@ class ZoneGame:
             ):
                 return "invalid_move"
             actor["zone"] = destination
-        else:
+            if (self.objective and self.objective["carrier"] == actor["id"]
+                    and destination == self.objective["exit_zone"]):
+                self.winner = actor["team"]
+        elif kind == "attack":
             target = self.actors.get(command.get("target"))
             if (not target or target["team"] == actor["team"] or target["hp"] <= 0
                     or target["zone"] != actor["zone"]):
                 return "invalid_target"
             target["hp"] -= 1
             if target["hp"] == 0:
+                self.winner = actor["team"]
+        else:
+            if (not self.objective or actor["team"] != "heroes"
+                    or self.objective["carrier"]
+                    or actor["zone"] != self.objective["zone"]):
+                return "no_object"
+            self.objective["carrier"] = actor["id"]
+            if actor["zone"] == self.objective["exit_zone"]:
                 self.winner = actor["team"]
         self.actions -= 1
         return "ok"

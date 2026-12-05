@@ -30,6 +30,9 @@ func _draw() -> void:
 		center.x += -16 if hero else 16
 		draw_circle(center, 15, Color(0.3, 0.7, 0.35) if hero else Color(0.85, 0.3, 0.25))
 		draw_string(ThemeDB.fallback_font, center + Vector2(-5, 5), str(actor["id"]).left(1).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+	if not game.objective.is_empty() and game.objective["carrier"].is_empty():
+		var center := _center(board["zones"][game.objective["zone"]]) + Vector2(0, -28)
+		draw_circle(center, 10, Color(0.92, 0.75, 0.18))
 
 func _polygon(zone: Dictionary) -> PackedVector2Array:
 	var points := PackedVector2Array()

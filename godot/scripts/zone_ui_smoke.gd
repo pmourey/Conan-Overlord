@@ -24,5 +24,26 @@ func _exercise() -> void:
 		push_error("Duel UI failed to restart")
 		quit(1)
 		return
+	duel._move("5")
+	duel._move("7")
+	duel._move("9")
+	duel._end_turn()
+	duel._end_turn()
+	duel._move("13")
+	duel._pickup()
+	if duel.game.objective["carrier"] != "conan":
+		push_error("Duel UI failed to pick up the objective")
+		quit(1)
+		return
+	duel._move("9")
+	duel._end_turn()
+	duel._end_turn()
+	duel._move("7")
+	duel._move("5")
+	duel._move("1")
+	if duel.game.winner != "heroes":
+		push_error("Duel UI failed to finish the objective")
+		quit(1)
+		return
 	print("ZONE_UI_OK")
 	quit()

@@ -22,6 +22,7 @@ MESSAGES = {
     "no_actions": "Plus d'actions : finissez votre tour",
     "game_over": "Partie terminee : R pour recommencer",
     "invalid_actor": "Ce personnage ne peut pas agir",
+    "no_object": "Aucun objet a ramasser ici",
     "unknown_action": "Action inconnue",
 }
 
@@ -89,6 +90,12 @@ class ZoneWindow(arcade.Window):
             arcade.draw_circle_filled(x, y, 15, color)
             arcade.draw_text(actor["id"][0].upper(), x, y, (255, 255, 255), 13,
                              anchor_x="center", anchor_y="center")
+        objective = self.game.objective
+        if objective and not objective["carrier"]:
+            x, y = self.board["zones"][objective["zone"]]["centers"][0]
+            x = BOARD_X + x * BOARD_W / 100
+            y = BOARD_Y + (100 - y) * BOARD_H / 100 + 28
+            arcade.draw_circle_filled(x, y, 10, (235, 190, 45))
         x = 915
         lines = [
             "DUEL DE DEMONSTRATION",
@@ -99,10 +106,14 @@ class ZoneWindow(arcade.Window):
         ]
         lines += [f"{a['name']} : {a['hp']} PV, zone {a['zone']}"
                   for a in self.game.actors.values()]
+        if objective:
+            object_status = "porte" if objective["carrier"] else f"zone {objective['zone']}"
+            lines += [f"Objet : {object_status} ; sortie : {objective['exit_zone']}"]
         lines += [
             "", f"Vainqueur : {self.game.winner or '-'}",
             "", "Clic : deplacement vers une zone",
             "A : attaque dans la meme zone",
+            "O : ramasser l'objet",
             "E : terminer le tour", "R : recommencer",
             "", "Routes du scenario :",
             "1 - 5 - 7 - 9 - 13", "                \\ - 19",
@@ -140,6 +151,9 @@ class ZoneWindow(arcade.Window):
         elif symbol == arcade.key.A:
             actor, enemy = self.actor_ids()
             self.submit({"type": "attack", "actor": actor, "target": enemy})
+        elif symbol == arcade.key.O:
+            actor, _ = self.actor_ids()
+            self.submit({"type": "pickup", "actor": actor})
 
 
 if __name__ == "__main__":

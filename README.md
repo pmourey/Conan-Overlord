@@ -42,7 +42,8 @@ python main_zones.py
 ```
 
 Deux joueurs se relaient sur le même écran. Cliquer sur une zone surlignée pour
-se déplacer ; `A` attaque l'adversaire dans la même zone, `E` termine la phase
+se déplacer ; `A` attaque l'adversaire dans la même zone, `O` ramasse l'objet,
+`E` termine la phase
 et `R` recommence. Les personnages sont indiqués en vert et en rouge.
 
 ## Lancer la version Godot
@@ -52,7 +53,7 @@ et `R` recommence. Les personnages sont indiqués en vert et en rouge.
 2. Lancer le projet avec **F5** pour démarrer la scène principale
    `scenes/ZoneDuel.tscn`.
 3. Cliquer sur une zone surlignée pour se déplacer ; utiliser les boutons pour
-   attaquer, terminer le tour ou recommencer. Le bouton **Ouvrir le navigateur
+   attaquer, ramasser l'objet, terminer le tour ou recommencer. Le bouton **Ouvrir le navigateur
    Companion** donne accès aux plateaux, héros, tuiles, équipements et sorts ;
    **Retour au duel** revient à la partie.
 
@@ -75,15 +76,18 @@ distribution et les images réellement incluses. Aucun export n'est fourni.
 |---|---|---|
 | Duel synchronisé | `main_zones.py` et `engine/zone_game.py` | `scenes/ZoneDuel.tscn` et `scripts/zone_game.gd` |
 | Plateau Companion et zones | Image, polygones et pions | Image, polygones et pions |
-| Règles du duel | Déplacement, attaque, phases et victoire | Les mêmes, testées contre Python |
+| Règles du duel | Déplacement, attaque, objet à récupérer, phases et victoire | Les mêmes, testées contre Python |
 | Navigateur des données Companion | Non | Plateaux, lignes de vue en surimpression, héros, tuiles, équipements et sorts |
 | Anciens prototypes | `main.py` : Arcade sur grille avec IA et scénario Ymira ; un éventuel `main_simple.py` local est indépendant | Ancien écran de partie masqué ; navigateur conservé |
 
 Dans le duel synchronisé, Conan et un garde ont chacun 3 points de vie. Le camp
 actif dispose de 3 actions par phase : un déplacement entre deux zones reliées
 ou une attaque dans la même zone coûte une action ; une attaque inflige un
-point de dégât fixe. Terminer une phase rend les actions au camp suivant ; le
-tour avance après la phase Overlord. Le premier camp à éliminer l'autre gagne.
+point de dégât fixe. Conan peut aussi dépenser une action pour ramasser l'objet
+en zone 13, puis gagne en l'apportant à la sortie en zone 1. Le garde ne peut
+pas ramasser l'objet. Le premier camp à éliminer l'autre gagne également.
+Terminer une phase rend les actions au camp suivant ; le tour avance après la
+phase Overlord.
 Les déplacements possibles sont **uniquement** les routes explicites du
 scénario `godot/data/scenarios/zone_duel.json` ; elles sont fictives et ne
 prétendent pas représenter les frontières ou restrictions officielles du
@@ -92,8 +96,8 @@ plateau.
 Les deux anciens prototypes Python ne sont pas synchronisés avec ce duel.
 L'ancienne partie Godot a été masquée car ses règles différaient. Dans le
 duel commun, les dés, la ligne de vue, les attaques à distance, les gemmes,
-la rivière de tuiles, les compétences, l'IA et les objectifs de scénario ne
-sont pas encore implémentés. L'overlay de ligne de vue du navigateur est
+la rivière de tuiles, les compétences, l'IA et les objectifs de scénario
+officiels ne sont pas encore implémentés. L'overlay de ligne de vue du navigateur est
 uniquement visuel. Le scénario Ymira existant est sur grille et n'a pas été
 converti automatiquement en zones.
 

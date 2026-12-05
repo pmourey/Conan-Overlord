@@ -33,11 +33,12 @@ func _ready() -> void:
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(notice)
 	game_buttons.append(_add_button(panel, "Attaquer dans la meme zone", _attack))
+	game_buttons.append(_add_button(panel, "Ramasser l'objet", _pickup))
 	game_buttons.append(_add_button(panel, "Terminer le tour", _end_turn))
 	game_buttons.append(_add_button(panel, "Recommencer", _restart))
 	_add_button(panel, "Ouvrir le navigateur Companion", _open_viewer)
 	var help := Label.new()
-	help.text = "Cliquer sur une zone pour se deplacer.\nRoutes fictives : 1 - 5 - 7 - 9 - 13 et 9 - 19.\n1 action par deplacement ou attaque.\nDeux joueurs en local."
+	help.text = "Cliquer sur une zone pour se deplacer.\nRoutes fictives : 1 - 5 - 7 - 9 - 13 et 9 - 19.\n1 action par deplacement, attaque ou ramassage.\nDeux joueurs en local."
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(help)
 	canvas.zone_clicked.connect(_move)
@@ -106,6 +107,9 @@ func _attack() -> void:
 	var opponent := "overlord" if game.phase == "heroes" else "heroes"
 	_submit({"type": "attack", "actor": _active_id(game.phase), "target": _active_id(opponent)})
 
+func _pickup() -> void:
+	_submit({"type": "pickup", "actor": _active_id(game.phase)})
+
 func _end_turn() -> void:
 	_submit({"type": "end_turn"})
 
@@ -121,6 +125,7 @@ func _submit(command: Dictionary) -> void:
 		"no_actions": "Plus d'actions : finissez votre tour",
 		"game_over": "Partie terminee : recommencez",
 		"invalid_actor": "Ce personnage ne peut pas agir",
+		"no_object": "Aucun objet a ramasser ici",
 		"unknown_action": "Action inconnue"
 	}
 	notice.text = messages.get(result, result)
@@ -130,6 +135,9 @@ func _refresh() -> void:
 	var text := "Tour : %d\nCamp : %s\nActions : %d\n\n" % [game.turn, game.phase, game.actions]
 	for actor in game.actors.values():
 		text += "%s : %d PV, zone %s\n" % [actor["name"], actor["hp"], actor["zone"]]
+	if not game.objective.is_empty():
+		var object_status: String = "porte" if not game.objective["carrier"].is_empty() else "zone " + str(game.objective["zone"])
+		text += "Objet : %s ; sortie : %s\n" % [object_status, game.objective["exit_zone"]]
 	text += "\nVainqueur : %s\n" % (game.winner if not game.winner.is_empty() else "-")
 	status.text = text
 	canvas.queue_redraw()
